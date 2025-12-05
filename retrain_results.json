@@ -1,0 +1,1 @@
+{"status": "success", "message": "Mod\u00e8le r\u00e9entra\u00een\u00e9 avec succ\u00e8s", "metrics": {"accuracy": 0.974512743628186, "roc_auc": 0.925644092749356, "log_loss": 0.16501492582873578, "cohen_kappa": 0.8923591004452207, "mcc": 0.893236915434369}, "model_path": "XGBoost.pkl", "timestamp": "2025-12-04T09:30:54.095155"}

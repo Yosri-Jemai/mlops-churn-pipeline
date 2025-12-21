@@ -1,0 +1,15 @@
+creation_timestamp: 1765986628730
+current_stage: None
+deployment_job_state: null
+description: ''
+last_updated_timestamp: 1765986628730
+model_id: m-d56fcc01a1774430999d5acd7014f1a6
+name: churn_xgboost
+run_id: 603a30039c3c45c8a80b211a2c2cab21
+run_link: ''
+source: models:/m-d56fcc01a1774430999d5acd7014f1a6
+status: READY
+status_message: null
+storage_location: mlflow-artifacts:/289472620291119104/models/m-d56fcc01a1774430999d5acd7014f1a6/artifacts
+user_id: null
+version: 1

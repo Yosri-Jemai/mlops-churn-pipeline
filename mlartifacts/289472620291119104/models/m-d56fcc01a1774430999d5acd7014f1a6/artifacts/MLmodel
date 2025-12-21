@@ -1,0 +1,32 @@
+artifact_path: mlflow-artifacts:/289472620291119104/models/m-d56fcc01a1774430999d5acd7014f1a6/artifacts
+flavors:
+  python_function:
+    data: model.xgb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.10.12
+  xgboost:
+    code: null
+    data: model.xgb
+    model_class: xgboost.sklearn.XGBClassifier
+    model_format: xgb
+    xgb_version: 3.1.1
+is_signature_from_type_hint: false
+mlflow_version: 3.5.1
+model_id: m-d56fcc01a1774430999d5acd7014f1a6
+model_size_bytes: 400813
+model_uuid: m-d56fcc01a1774430999d5acd7014f1a6
+prompts: null
+run_id: 603a30039c3c45c8a80b211a2c2cab21
+saved_input_example_info:
+  artifact_path: input_example.json
+  serving_input_path: serving_input_example.json
+  type: json_object
+signature:
+  inputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1, 69]}}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-12-17 15:50:25.006905'

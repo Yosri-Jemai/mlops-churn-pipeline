@@ -1,0 +1,32 @@
+artifact_path: /home/yosri/ml_project_backup/mlruns/1/models/m-a0f5f4a1f25d4b9ba91ab786a059c307/artifacts
+flavors:
+  python_function:
+    data: model.xgb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.10.12
+  xgboost:
+    code: null
+    data: model.xgb
+    model_class: xgboost.sklearn.XGBClassifier
+    model_format: xgb
+    xgb_version: 3.1.1
+is_signature_from_type_hint: false
+mlflow_version: 3.5.1
+model_id: m-a0f5f4a1f25d4b9ba91ab786a059c307
+model_size_bytes: 161106
+model_uuid: m-a0f5f4a1f25d4b9ba91ab786a059c307
+prompts: null
+run_id: 7d0fe3b1901a4a33b2a6e017acd0423c
+saved_input_example_info:
+  artifact_path: input_example.json
+  serving_input_path: serving_input_example.json
+  type: json_object
+signature:
+  inputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1, 69]}}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-12-17 15:59:39.169780'

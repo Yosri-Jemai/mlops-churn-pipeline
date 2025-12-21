@@ -16,6 +16,7 @@ COPY . .
 # Ouvrir le port 5000 pour permettre les connexions à l'application
 EXPOSE 8000
 EXPOSE 8501
+EXPOSE 5000
 
 # Définir la commande par défaut à exécuter lorsque le conteneur démarre
-CMD bash -c "uvicorn app:app --host 0.0.0.0 --port 8000 & streamlit run streamlit_app.py --server.port=8501 --server.address=0.0.0.0"
+CMD bash -c "make mlflow-ui-sqlite & make mlflow-auto & uvicorn app:app --host 0.0.0.0 --port 8000 & streamlit run streamlit_app.py --server.port=8501 --server.address=0.0.0.0"

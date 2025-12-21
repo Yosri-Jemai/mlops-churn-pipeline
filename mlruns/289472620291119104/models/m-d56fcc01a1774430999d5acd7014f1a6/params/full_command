@@ -1,0 +1,1 @@
+main.py --train churn-bigml-80.csv --test churn-bigml-20.csv --optimize --save XGBoost.pkl --run_name auto_pipeline_20251217_164936

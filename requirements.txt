@@ -8,4 +8,4 @@ optuna==4.6.0
 streamlit==1.51.0
 fastapi
 uvicorn[standard]
-
+mlflow

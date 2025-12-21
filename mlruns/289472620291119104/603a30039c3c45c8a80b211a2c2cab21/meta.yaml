@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/289472620291119104/603a30039c3c45c8a80b211a2c2cab21/artifacts
+end_time: 1765986630185
+entry_point_name: ''
+experiment_id: '289472620291119104'
+lifecycle_stage: active
+run_id: 603a30039c3c45c8a80b211a2c2cab21
+run_name: "auto_pipeline_20251217_164936\r"
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765986578889
+status: 3
+tags: []
+user_id: yosri

@@ -78,6 +78,48 @@ evaluate:
 	@$(PYTHON) main.py --train $(TRAIN_DATA) --test $(TEST_DATA) --load --prepare --train_model --evaluate --save $(MODEL_NAME)
 	@echo "Évaluation terminée!"
 
+#  Building docker image
+build_image:
+	@echo "Building Docker image..."
+	@docker build -f DockerFile -t ml_docker_app .
+
+# Run (create + start) a new container
+run_container:
+	@echo "Running new container..."
+	@docker run --name ml_docker_container -p 5000:5000 -p 8000:8000 -p 8501:8501 ml_docker_app
+
+#  Start the existing stopped container
+start_container:
+	@echo "Starting existing container..."
+	@docker start ml_docker_container
+
+# Stop a running container
+stop_container:
+	@echo "Stopping container..."
+	@docker stop ml_docker_container
+
+
+# Remove/Delete a container
+remove_container:
+	@echo "Removing container..."
+	@docker rm -f ml_docker_container
+
+# Login to Docker Hub
+docker_login:
+	@echo "Logging into Docker Hub..."
+	@docker login
+
+# Tag image for Docker Hub
+tag_image:
+	@echo "Tagging image for Docker Hub..."
+	@docker tag ml_docker_app yosrijemai/ml_docker_app:latest
+
+# Push image to Docker Hub
+push_image: tag_image
+	@echo "Pushing image to Docker Hub..."
+	@docker push yosrijemai/ml_docker_app:latest
+
+
 # 8. Tests unitaires
 .PHONY: test
 test:
@@ -244,6 +286,60 @@ streamlit:
 	@echo "Démarrage de l'application Streamlit..."
 	@streamlit run streamlit_app.py
 
+# MLflow Commands
+
+.PHONY: mlflow-ui
+mlflow-ui:
+	@echo "Starting MLflow UI with local backend..."
+	@mlflow ui --host 0.0.0.0 --port 5000
+
+
+.PHONY: mlflow-ui-sqlite
+mlflow-ui-sqlite:
+	@echo "Starting MLflow UI with SQLite backend..."
+	@mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlruns --host 0.0.0.0 --port 5000
+
+
+.PHONY: mlflow-train
+mlflow-train:
+	@echo "Running training with MLflow tracking..."
+	@$(PYTHON) main.py --train $(TRAIN_DATA) --test $(TEST_DATA) --optimize --save $(MODEL_NAME)
+
+
+.PHONY: mlflow-train-xgb
+mlflow-train-xgb:
+	@echo "Running XGBoost training with MLflow..."
+	@$(PYTHON) main.py --train $(TRAIN_DATA) --test $(TEST_DATA) --model_type xgboost --optimize --save $(MODEL_NAME)
+
+
+.PHONY: mlflow-train-rf
+mlflow-train-rf:
+	@echo "Running Random Forest training with MLflow..."
+	@$(PYTHON) main.py --train $(TRAIN_DATA) --test $(TEST_DATA) --model_type random_forest --optimize --save random_forest.pkl
+
+
+.PHONY: mlflow-auto
+mlflow-auto:
+	@echo "Running complete pipeline with MLflow..."
+	@$(PYTHON) main.py --train $(TRAIN_DATA) --test $(TEST_DATA) --optimize --save $(MODEL_NAME) --run_name "auto_pipeline_$$(date +%Y%m%d_%H%M%S)"
+
+
+.PHONY: mlflow-clean
+mlflow-clean:
+	@echo "Cleaning MLflow artifacts..."
+	@rm -rf mlruns
+	@rm -f mlflow.db
+	@rm -f *.png
+	@rm -f *.json
+	@echo "MLflow artifacts cleaned!"
+
+
+.PHONY: mlflow-list
+mlflow-list:
+	@echo "Listing MLflow experiments..."
+	@mlflow experiments list || echo "MLflow not running. Start with: make mlflow-ui"
+
+
 # 19. Aide
 .PHONY: help
 help:
@@ -266,7 +362,32 @@ help:
 	@echo "  make api          - Démarrer le serveur FastAPI"
 	@echo "  make api-stop     - Arrêter le serveur FastAPI"
 	@echo "  make streamlit    - Démarrer l'application Streamlit"
+	@echo "  make build_image  - Build Docker image"
+	@echo "  make run_container  - Run new container"
+	@echo "  make start_container  - Start existing container"
+	@echo "  make stop_container    - Stop running container"
+	@echo "  make remove_container  - Remove/Delete container"
+	@echo "  make docker_login       - Se connecter à Docker Hub"
+	@echo "  make tag_image          - Taguer l'image pour Docker Hub"
+	@echo "  make push_image         - Pousser l'image sur Docker Hub"
+	@echo "  make mlflow-ui           - Start MLflow UI (local backend)"
+
+	@echo "  make mlflow-ui-sqlite    - Start MLflow UI (SQLite backend)"
+
+	@echo "  make mlflow-train        - Run training with MLflow tracking"
+
+	@echo "  make mlflow-train-xgb    - Run XGBoost training with MLflow"
+
+	@echo "  make mlflow-train-rf     - Run Random Forest training with MLflow"
+
+	@echo "  make mlflow-auto         - Run complete pipeline with MLflow"
+
+	@echo "  make mlflow-clean        - Clean MLflow artifacts"
+
+	@echo "  make mlflow-list         - List MLflow experiments"
+
 	@echo "  make help         - Afficher cette aide"
+	
 
 # Cible par défaut
 .DEFAULT_GOAL := help

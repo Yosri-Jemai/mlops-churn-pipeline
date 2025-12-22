@@ -71,8 +71,8 @@ Python 3.8+
 ##### 1. Cloner & Configurer
 
 ```
-git clone <url-de-votre-repo>
-cd churn-prediction-mlops
+git clone <repo-url>
+cd mlops-churn-pipeline
 ```
 
 ##### 2. Utiliser Docker Compose
@@ -98,4 +98,5 @@ make mlflow-train
 | **MLflow UI** | 5000 | http://localhost:5000 | Suivi d'expériences |
 | **Elasticsearch** | 9200 | http://localhost:9200 | Stockage des logs |
 | **Kibana** | 5601 | http://localhost:5601 | Visualisation |
+
 

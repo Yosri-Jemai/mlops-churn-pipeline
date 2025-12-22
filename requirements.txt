@@ -9,3 +9,4 @@ streamlit==1.51.0
 fastapi
 uvicorn[standard]
 mlflow
+elasticsearch==8.12.0

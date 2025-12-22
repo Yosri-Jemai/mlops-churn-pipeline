@@ -20,31 +20,68 @@ from model_pipeline import (
     load_model,
 )
 
+# ============================
+# NEW: Elasticsearch logger setup
+# ============================
+from elasticsearch import Elasticsearch
+import json
+import socket
+
+def setup_logger(es_host="elasticsearch", es_port=9200, index="mlflow-metrics"):
+    """
+    Setup a simple logger that sends logs to Elasticsearch
+    """
+    es = Elasticsearch([{"host": es_host, "port": es_port, "scheme": "http"}])
+
+    hostname = socket.gethostname()
+
+    class Logger:
+        def info(self, msg: dict):
+            doc = {
+                "level": "INFO",
+                "host": hostname,
+                "timestamp": datetime.now(),
+                **msg,
+            }
+            es.index(index=index, body=doc)
+
+        def error(self, msg: dict):
+            doc = {
+                "level": "ERROR",
+                "host": hostname,
+                "timestamp": datetime.now(),
+                **msg,
+            }
+            es.index(index=index, body=doc)
+
+    return Logger()
+# ============================
+
 
 def setup_mlflow():
     """Configurer MLflow pour le suivi des expériences"""
-    
+
     # Définir l'URI de tracking (local par défaut)
     tracking_uri = "http://127.0.0.1:5000"
-    
+
     # Essayer de se connecter au serveur MLflow
     try:
         mlflow.set_tracking_uri(tracking_uri)
         print(f"MLflow tracking URI configuré: {tracking_uri}")
-        
+
         # Vérifier la connexion
         mlflow_client = mlflow.tracking.MlflowClient()
         print("✅ Connexion à MLflow établie avec succès!")
-        
+
     except Exception as e:
         print(f"⚠️  Impossible de se connecter au serveur MLflow: {e}")
         print("Création d'un stockage local...")
         mlflow.set_tracking_uri("file://./mlruns")
-    
+
     # Définir le nom de l'expérience
     experiment_name = "Churn_Prediction_Project"
     mlflow.set_experiment(experiment_name)
-    
+
     return experiment_name
 
 
@@ -53,22 +90,33 @@ def main():
     Fonction principale pour exécuter le pipeline ML
     avec intégration complète MLflow
     """
-    
+
     # Configuration MLflow
     experiment_name = setup_mlflow()
-    
+
+    # ============================
+    # NEW: Setup Elasticsearch logger
+    # ============================
+    logger = setup_logger(es_host="elasticsearch", es_port=9200, index="mlflow-metrics")
+    logger.info({"event": "pipeline_start", "experiment": experiment_name})
+    # ============================
+
     parser = argparse.ArgumentParser(
         description="Pipeline de prédiction de churn avec MLflow"
     )
 
     # Arguments pour les chemins de fichiers
     parser.add_argument(
-        "--train", type=str, default="churn-bigml-80.csv",
-        help="Chemin vers le fichier d'entraînement"
+        "--train",
+        type=str,
+        default="churn-bigml-80.csv",
+        help="Chemin vers le fichier d'entraînement",
     )
     parser.add_argument(
-        "--test", type=str, default="churn-bigml-20.csv",
-        help="Chemin vers le fichier de test"
+        "--test",
+        type=str,
+        default="churn-bigml-20.csv",
+        help="Chemin vers le fichier de test",
     )
 
     # Arguments pour les étapes séparées
@@ -88,9 +136,11 @@ def main():
         "--optimize", action="store_true", help="Optimiser les hyperparamètres"
     )
     parser.add_argument(
-        "--model_type", type=str, default="xgboost",
+        "--model_type",
+        type=str,
+        default="xgboost",
         choices=["xgboost", "random_forest"],
-        help="Type de modèle à utiliser (xgboost ou random_forest)"
+        help="Type de modèle à utiliser (xgboost ou random_forest)",
     )
     parser.add_argument(
         "--run_name", type=str, help="Nom personnalisé pour la run MLflow"
@@ -104,10 +154,12 @@ def main():
     # Variables pour stocker les données entre les étapes
     prepared_data = None
     trained_model = None
-    
+
     # Démarrer une run MLflow
-    run_name = args.run_name or f"{args.model_type}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    
+    run_name = (
+        args.run_name or f"{args.model_type}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    )
+
     with mlflow.start_run(run_name=run_name) as run:
         print("=" * 70)
         print("🚀 DÉMARRAGE DU PIPELINE ML - SUIVI MLFLOW ACTIVÉ")
@@ -392,6 +444,15 @@ def main():
         print(f"📊 Expérience: {experiment_name}")
         print(f"🔗 Interface MLflow: http://localhost:5000")
         print("=" * 70)
+
+        # ============================
+        # NEW: Log pipeline end in Elasticsearch
+        logger.info({
+            "event": "pipeline_end",
+            "run_id": run.info.run_id,
+            "status": "completed"
+        })
+        # ============================
 
 
 if __name__ == "__main__":

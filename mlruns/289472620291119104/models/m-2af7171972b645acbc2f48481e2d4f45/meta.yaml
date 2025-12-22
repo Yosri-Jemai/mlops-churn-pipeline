@@ -1,0 +1,10 @@
+artifact_location: mlflow-artifacts:/289472620291119104/models/m-2af7171972b645acbc2f48481e2d4f45/artifacts
+creation_timestamp: 1766424340100
+experiment_id: '289472620291119104'
+last_updated_timestamp: 1766424347012
+model_id: m-2af7171972b645acbc2f48481e2d4f45
+model_type: ''
+name: churn_model
+source_run_id: 8654fffb966b4eabb053446c1b0c34a4
+status: 2
+status_message: null

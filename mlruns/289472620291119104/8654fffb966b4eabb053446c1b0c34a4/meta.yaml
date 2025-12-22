@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/289472620291119104/8654fffb966b4eabb053446c1b0c34a4/artifacts
+end_time: 1766424349256
+entry_point_name: ''
+experiment_id: '289472620291119104'
+lifecycle_stage: active
+run_id: 8654fffb966b4eabb053446c1b0c34a4
+run_name: xgboost_20251222_182521
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1766424321656
+status: 3
+tags: []
+user_id: yosri

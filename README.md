@@ -43,21 +43,23 @@ graph LR
 
 ## 📁 Structure du Projet
 
+```
 .
 ├── app.py                 # Application FastAPI
-├── main.py               # Pipeline d'entraînement principal
+├── main.py                # Pipeline d'entraînement principal
 ├── model_pipeline.py     # Logique du pipeline ML
 ├── streamlit_app.py      # Tableau de bord Streamlit
 ├── docker-compose.yml    # Configuration multi-conteneurs
-├── Dockerfile           # Conteneur de l'application
-├── Makefile             # Commandes d'automatisation
-├── requirements.txt     # Dépendances Python
-├── mlflow_config.py    # Configuration MLflow
-├── logging_setup.py    # Journalisation Elasticsearch
-├── churn-bigml-80.csv  # Données d'entraînement (80%)
-├── churn-bigml-20.csv  # Données de test (20%)
-├── XGBoost.pkl         # Modèle entraîné
-└── *.pkl               # Artéfacts de prétraitement
+├── Dockerfile            # Conteneur de l'application
+├── Makefile              # Commandes d'automatisation
+├── requirements.txt      # Dépendances Python
+├── mlflow_config.py      # Configuration MLflow
+├── logging_setup.py      # Journalisation Elasticsearch
+├── churn-bigml-80.csv    # Données d'entraînement (80%)
+├── churn-bigml-20.csv    # Données de test (20%)
+├── XGBoost.pkl           # Modèle entraîné
+└── *.pkl                 # Artéfacts de prétraitement
+```
 
 ## 🚀 Démarrage Rapide
 #### Prérequis
@@ -95,4 +97,5 @@ make mlflow-train
 | **Streamlit** | 8501 | http://localhost:8501 | Tableau de bord |
 | **MLflow UI** | 5000 | http://localhost:5000 | Suivi d'expériences |
 | **Elasticsearch** | 9200 | http://localhost:9200 | Stockage des logs |
+
 | **Kibana** | 5601 | http://localhost:5601 | Visualisation |

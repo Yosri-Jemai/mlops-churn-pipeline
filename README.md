@@ -97,5 +97,5 @@ make mlflow-train
 | **Streamlit** | 8501 | http://localhost:8501 | Tableau de bord |
 | **MLflow UI** | 5000 | http://localhost:5000 | Suivi d'expériences |
 | **Elasticsearch** | 9200 | http://localhost:9200 | Stockage des logs |
-
 | **Kibana** | 5601 | http://localhost:5601 | Visualisation |
+
